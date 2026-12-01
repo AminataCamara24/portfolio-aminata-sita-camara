@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-aminata-sita-camara",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio interactif en 3D d'Aminata Sita Camara, étudiante en BUT Informatique.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}

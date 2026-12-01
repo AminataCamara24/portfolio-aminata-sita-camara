@@ -1,0 +1,313 @@
+/* Thème global : crème, rouge, orange et brun profond. */
+:root {
+  color-scheme: light;
+  --creme: #fff1dc;
+  --creme-2: #fbe3c4;
+  --papier: #fff8ee;
+  --rouge: #e63b2e;
+  --rouge-fonce: #b5241b;
+  --orange: #ff7a1a;
+  --abricot: #ffb347;
+  --brun: #2b140e;
+  --brun-2: #6b3a2a;
+  --texte: #2b140e;
+  --texte-doux: #6b4a3c;
+  --ombre: 6px 6px 0 var(--brun);
+  --ombre-petite: 4px 4px 0 var(--brun);
+  --rayon: 22px;
+  --titre: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --corps: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --marge: clamp(16px, 4vw, 40px);
+  --largeur: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texte);
+  font-family: var(--corps);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--rouge-fonce);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--titre);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--papier);
+}
+
+.conteneur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding-inline: var(--marge);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Sections */
+.section {
+  position: relative;
+  padding-block: clamp(80px, 12vw, 140px);
+}
+
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rouge-fonce);
+  margin-bottom: 18px;
+}
+
+.surtitre b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 26px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--brun);
+  color: var(--abricot);
+  font-weight: 700;
+}
+
+.titre-section {
+  font-size: clamp(40px, 7vw, 88px);
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.titre-section em {
+  font-style: normal;
+  color: var(--rouge);
+  position: relative;
+  white-space: nowrap;
+}
+
+.titre-section em::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0.04em;
+  height: 0.22em;
+  background: var(--abricot);
+  border-radius: 99px;
+  z-index: -1;
+  transform: scaleX(var(--trait, 0));
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+
+.visible .titre-section em::after,
+.titre-section.visible em::after {
+  --trait: 1;
+}
+
+.intro {
+  max-width: 62ch;
+  color: var(--texte-doux);
+  font-size: clamp(17px, 1.6vw, 19px);
+  margin: 0 0 48px;
+}
+
+/* Boutons */
+.bouton {
+  --fond: var(--rouge);
+  --couleur: var(--papier);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 2.5px solid var(--brun);
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--couleur);
+  font-family: var(--corps);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--ombre-petite);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bouton:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--brun);
+}
+
+.bouton:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--brun);
+}
+
+.bouton.clair {
+  --fond: var(--papier);
+  --couleur: var(--brun);
+}
+
+.bouton.orange {
+  --fond: var(--orange);
+  --couleur: var(--brun);
+}
+
+.bouton.petit {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+/* Puces (technos) */
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.puces li {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brun);
+  background: var(--papier);
+}
+
+/* Carte « papier » avec ombre décalée */
+.carte {
+  background: var(--papier);
+  border: 2.5px solid var(--brun);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+/* Effet d'inclinaison 3D (voir directives.js). Il utilise « transform »,
+   l'apparition utilise « translate » et « rotate » : les deux effets se combinent. */
+:root {
+  --courbe: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-apparition: opacity 0.8s ease var(--delai, 0s), translate 0.9s var(--courbe) var(--delai, 0s),
+    rotate 0.9s var(--courbe) var(--delai, 0s);
+}
+
+.inclinable {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--courbe);
+}
+
+.inclinable.actif {
+  transition: transform 0.08s linear;
+}
+
+/* Apparition au défilement */
+[data-apparition] {
+  opacity: 0;
+  translate: 0 40px;
+  rotate: var(--rot, 0deg);
+  transition: var(--t-apparition);
+}
+
+[data-apparition].inclinable {
+  transition: var(--t-apparition), transform 0.4s var(--courbe);
+}
+
+[data-apparition].inclinable.actif {
+  transition: var(--t-apparition), transform 0.08s linear;
+}
+
+[data-apparition].visible {
+  opacity: 1;
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+/* Grain de papier par-dessus tout le site */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-apparition] {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
